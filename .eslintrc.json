@@ -1,0 +1,8 @@
+{
+  "extends": "next/core-web-vitals",
+  "rules": {
+    // as capas vêm de URLs de várias lojas (cover_url / imagem), que não dá pra
+    // listar em next.config.js; por isso o site usa <img> comum em vez de next/image
+    "@next/next/no-img-element": "off"
+  }
+}

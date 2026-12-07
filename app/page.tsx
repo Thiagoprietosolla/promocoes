@@ -9,6 +9,9 @@ export const revalidate = 60; // atualiza a lista a cada 60s sem precisar rebuil
 const GAME_COLUMNS =
   "id,name,slug,store,cover_url,affiliate_url,original_price,current_price,lowest_ever,sold_out,active,created_at";
 
+const PRODUCT_COLUMNS =
+  "id,created_at,nome,slug,descricao,imagem,categoria,loja,link_afiliado,ativo";
+
 async function getGames(): Promise<Game[]> {
   const { data, error } = await supabase
     .from("games")
@@ -16,9 +19,10 @@ async function getGames(): Promise<Game[]> {
     .eq("active", true)
     .order("created_at", { ascending: false });
 
+  // Se a consulta falhar, lança o erro em vez de devolver lista vazia: assim o Next
+  // mantém a última página válida em vez de publicar um catálogo vazio por 60s.
   if (error) {
-    console.error(error);
-    return [];
+    throw new Error(`Falha ao carregar jogos do Supabase: ${error.message}`);
   }
 
   return data as Game[];
@@ -27,12 +31,13 @@ async function getGames(): Promise<Game[]> {
 async function getProducts(): Promise<Product[]> {
   const { data, error } = await supabase
     .from("produtos")
-    .select("*")
+    .select(PRODUCT_COLUMNS)
     .eq("ativo", true)
     .order("created_at", { ascending: false });
 
+  // produtos são secundários: se falharem, o catálogo de jogos continua no ar
   if (error) {
-    console.error(error);
+    console.error("Falha ao carregar produtos do Supabase:", error.message);
     return [];
   }
 

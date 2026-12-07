@@ -29,7 +29,7 @@ insert into games (name, slug, store, affiliate_url) values
   ('Ori and the Will of the Wisps', 'ori-and-the-will-of-the-wisps', 'Instant Gaming', 'https://www.instant-gaming.com/en/19582-buy-ori-and-the-will-of-the-wisps-pc-game-steam/?igr=eupqs'),
   ('DREDGE', 'dredge', 'Instant Gaming', 'https://www.instant-gaming.com/en/13688-buy-dredge-pc-game-steam/?igr=eupqs'),
   ('Death Stranding 2: On the Beach', 'death-stranding-2-on-the-beach', 'Instant Gaming', 'https://www.instant-gaming.com/en/21819-buy-death-stranding-2-on-the-beach-pc-steam/?igr=eupqs'),
-  ('Slime Rancher', 'slime-rancher', 'Instant Gaming', 'https://www.instant-gaming.com/en/18347-buy-slime-rancher-pc-game-steam-latin-america/'),
+  ('Slime Rancher', 'slime-rancher', 'Instant Gaming', 'https://www.instant-gaming.com/en/18347-buy-slime-rancher-pc-game-steam-latin-america/?igr=eupqs'),
   ('God of War Ragnarök', 'god-of-war-ragnarok', 'Instant Gaming', 'https://www.instant-gaming.com/en/17024-buy-god-of-war-ragnarok-pc-game-steam-latin-america/?igr=eupqs'),
   ('God of War', 'god-of-war', 'Instant Gaming', 'https://www.instant-gaming.com/en/17355-buy-god-of-war-pc-game-steam-latin-america/?igr=eupqs'),
   ('Session: Skate Sim', 'session-skate-sim', 'Instant Gaming', 'https://www.instant-gaming.com/en/5735-buy-session-skate-sim-pc-game-steam/?igr=eupqs'),

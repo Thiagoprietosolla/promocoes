@@ -84,6 +84,7 @@ export default function Catalog({
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          aria-label={showingProducts ? "Buscar produto" : "Buscar jogo"}
           placeholder={
             showingProducts
               ? "Buscar produto..."
@@ -93,10 +94,12 @@ export default function Catalog({
         />
 
         {/* FILTROS DE JOGOS */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar jogos por loja">
           {STORES.map((s) => (
             <button
               key={s}
+              type="button"
+              aria-pressed={!productStore && store === s}
               onClick={() => selectGameStore(s)}
               className={`focus-ring rounded-full border px-3.5 py-1.5 font-mono text-xs font-medium transition ${
                 !productStore && store === s
@@ -110,10 +113,12 @@ export default function Catalog({
         </div>
 
         {/* FILTROS DE PRODUTOS */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar produtos por loja">
           {PRODUCT_STORES.map((s) => (
             <button
               key={s}
+              type="button"
+              aria-pressed={productStore === s}
               onClick={() => selectProductStore(s)}
               className={`focus-ring rounded-full border px-3.5 py-1.5 font-mono text-xs font-medium transition ${
                 productStore === s
