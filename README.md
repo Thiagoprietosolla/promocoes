@@ -18,13 +18,19 @@ nenhuma API externa no ar.
    pro banco e a região `South America (São Paulo)`.
 3. Espere uns 2 minutos até o projeto ficar pronto.
 
-## Passo 2 — Criar a tabela de jogos
+## Passo 2 — Criar as tabelas (jogos e produtos)
 
 1. No menu lateral, vá em **SQL Editor** → **New query**.
 2. Abra o arquivo `supabase/schema.sql` deste projeto, copie tudo e cole no editor.
-3. Clique em **Run**. Isso cria a tabela `games` já com as regras de segurança certas
-   (o site só consegue *ler* jogos ativos, nunca escrever — só você, logado no painel,
-   consegue editar).
+3. Clique em **Run**. Isso cria as tabelas `games` (jogos) e `produtos` (Aliexpress,
+   Mercado Livre, Amazon e Shopee) já com as regras de segurança certas (o site só
+   consegue *ler* itens ativos, nunca escrever — só você, logado no painel, consegue
+   editar).
+
+> **Já tinha o banco criado antes?** Rode também
+> `supabase/migrations/2026-12-06-correcoes.sql`: ele libera a loja **Nuuvem** em
+> `games`, garante a tabela `produtos` e corrige o link de afiliado do Slime Rancher.
+> Pode rodar mais de uma vez sem problema.
 
 ## Passo 3 — Importar seus 71 jogos atuais
 
@@ -103,6 +109,16 @@ se você quiser mudar o design ou o código.
 ```
 app/            páginas (Next.js App Router)
 components/     Hero, Ticker, Catalog (filtros), GameCard, Footer
-lib/supabase.ts conexão com o banco + tipos
-supabase/       schema.sql (estrutura da tabela) e seed.sql (seus 71 jogos atuais)
+lib/            supabase.ts (conexão com o banco + tipos) e format.ts (formatação de preço)
+supabase/       schema.sql (tabelas), seed.sql (seus 71 jogos atuais) e migrations/
+.github/        workflow de CI (checagem de tipos e lint)
 ```
+
+Antes de abrir um pull request, rode `npx tsc --noEmit` e `npm run lint`: o CI faz as
+mesmas duas checagens.
+
+## Aviso: atualização do Next.js
+
+O projeto usa `next@14.2.35`, e o `npm audit` aponta falhas nessa linha que só são
+corrigidas em uma versão maior do Next. A atualização exige testar o site (build,
+fontes, layout), então ela não foi feita junto com essas correções.

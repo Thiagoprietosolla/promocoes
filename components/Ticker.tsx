@@ -1,14 +1,5 @@
 import { Game, discountPercent } from "@/lib/supabase";
-
-// formatador criado uma vez só
-const priceFormatter = new Intl.NumberFormat("pt-BR", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-function formatPrice(value: number) {
-  return priceFormatter.format(value);
-}
+import { formatPrice } from "@/lib/format";
 
 export default function Ticker({ games }: { games: Game[] }) {
   // calcula o desconto uma única vez por jogo (antes eram 3 cálculos por item)
@@ -26,7 +17,8 @@ export default function Ticker({ games }: { games: Game[] }) {
 
   return (
     <div className="border-y border-line bg-bg-alt overflow-hidden">
-      <div className="flex animate-marquee whitespace-nowrap py-2.5">
+      {/* pausa ao passar o mouse ou focar, pra dar tempo de ler os preços */}
+      <div className="flex animate-marquee whitespace-nowrap py-2.5 hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
         {items.map(({ game: g, pct }, i) => (
           <span
             key={`${g.id}-${i}`}

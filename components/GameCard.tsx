@@ -1,19 +1,10 @@
 import { memo } from "react";
 import { Game, discountPercent } from "@/lib/supabase";
+import { formatPrice } from "@/lib/format";
 
-// Intl.NumberFormat criado uma vez só (toLocaleString recriava o formatador a cada preço)
-const priceFormatter = new Intl.NumberFormat("pt-BR", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-function formatPrice(value: number) {
-  return priceFormatter.format(value);
-}
-
-function GameCard({ game }: { game: Game & { image_url?: string; image?: string; cover?: string } }) {
+function GameCard({ game }: { game: Game }) {
   const pct = discountPercent(game);
-  const imageUrl = game.cover_url || game.image_url || game.image || game.cover;
+  const imageUrl = game.cover_url;
 
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-xl border border-line bg-bg-card transition-all hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
